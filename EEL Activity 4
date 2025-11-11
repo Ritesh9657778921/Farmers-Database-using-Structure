@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+struct farmer {
+    int farmer_id;
+    char farmer_name[10];
+    float farm_area;
+};
+
+int main() {
+    struct farmer person[10],comp;
+    int i, j, n;
+
+    printf("Enter number of farmers (max 10): ");
+    scanf("%d", &n);
+
+   
+    for (i = 0; i < n; i++) {
+        printf("\nEnter farmer id  : ");
+        scanf("%d", &person[i].farmer_id);
+        printf("Enter farmer name: ");
+        scanf("%s", person[i].farmer_name);
+        printf("Enter farm area in acres : ");
+        scanf("%f", &person[i].farm_area);
+    }
+
+   
+    for (i = 0; i <= n ; i++) {
+        for (j = i+1 ; j < n; j++) {
+            if (person[i].farm_area < person[j].farm_area) {
+               comp = person[i];
+                person[i] = person[j];
+                person[j] = comp;
+            }
+        }
+    }
+
+ 
+    printf("\n\nFarmers sorted by farm area (Descending Order) \n");
+    for (i = 0; i < n; i++) {
+        printf("\nFarmer ID   : %d", person[i].farmer_id);
+        printf("\nFarmer Name : %s", person[i].farmer_name);
+        printf("\nFarm Area   : %f acres\n", person[i].farm_area);
+    }
+
+    return 0;  }
